@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ריאל מדריד - הקבוצה הגדולה בעולם</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d2b 100%);
+            border-bottom: 3px solid #d4af37;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-area .crest {
+            font-size: 48px;
+        }
+
+        .logo-area h1 {
+            font-size: 28px;
+            color: #d4af37;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .logo-area h1 span {
+            color: #fff;
+            font-weight: 300;
+        }
+
+        nav {
+            display: flex;
+            gap: 5px;
+        }
+
+        nav a {
+            color: #ccc;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+
+        nav a:hover, nav a.active {
+            background: #d4af37;
+            color: #0a0a1a;
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, #1b1464 0%, #0d0d2b 50%, #1a1a2e 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '⚽';
+            position: absolute;
+            font-size: 200px;
+            opacity: 0.03;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .hero h2 {
+            font-size: 42px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat .number {
+            font-size: 48px;
+            font-weight: 700;
+            color: #d4af37;
+            display: block;
+        }
+
+        .stat .label {
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* Anthem */
+        .anthem-btn {
+            display: inline-block;
+            margin: 25px auto 30px;
+            padding: 14px 36px;
+            font-size: 18px;
+            font-family: inherit;
+            font-weight: 600;
+            color: #0a0a1a;
+            background: linear-gradient(135deg, #d4af37, #f0d060, #d4af37);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        .anthem-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 30px rgba(212, 175, 55, 0.6);
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 4px 20px rgba(212, 175, 55, 0.4); }
+            50% { box-shadow: 0 4px 30px rgba(212, 175, 55, 0.7); }
+        }
+
+        .anthem-container {
+            display: none;
+            margin: 20px auto 30px;
+            max-width: 640px;
+            background: #111;
+            border: 2px solid #d4af37;
+            border-radius: 16px;
+            overflow: hidden;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .anthem-container.show {
+            display: block;
+        }
+
+        .anthem-video {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+        }
+
+        .anthem-video iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .anthem-close {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background: #1a1a2e;
+            color: #d4af37;
+            border: none;
+            font-size: 16px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .anthem-close:hover {
+            background: #2a2a4e;
+        }
+
+        /* Sections */
+        section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 50px 20px;
+        }
+
+        .section-title {
+            font-size: 28px;
+            color: #d4af37;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #222;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Info Cards */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: linear-gradient(135deg, #151530, #1a1a3e);
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 25px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            border-color: #d4af37;
+        }
+
+        .info-card h3 {
+            color: #d4af37;
+            margin-bottom: 12px;
+            font-size: 18px;
+        }
+
+        .info-card p, .info-card ul {
+            color: #bbb;
+            font-size: 15px;
+        }
+
+        .info-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-card li {
+            padding: 4px 0;
+            border-bottom: 1px solid #1a1a3a;
+        }
+
+        .info-card li:last-child {
+            border-bottom: none;
+        }
+
+        .info-card li strong {
+            color: #d4af37;
+        }
+
+        /* Players Grid */
+        .players-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .player-card {
+            background: linear-gradient(135deg, #151530, #1a1a3e);
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .player-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+        }
+
+        .player-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #d4af37;
+            opacity: 0.7;
+        }
+
+        .player-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 8px 0 4px;
+        }
+
+        .player-position {
+            font-size: 13px;
+            color: #888;
+        }
+
+        .player-country {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        /* Position filter tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .filter-tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 1px solid #333;
+            background: transparent;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        .filter-tab:hover {
+            border-color: #d4af37;
+            color: #d4af37;
+        }
+
+        .filter-tab.active {
+            background: #d4af37;
+            color: #0a0a1a;
+            border-color: #d4af37;
+        }
+
+        /* Trophies */
+        .trophies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 16px;
+        }
+
+        .trophy-card {
+            background: linear-gradient(135deg, #1a1a0a, #252510);
+            border: 1px solid #3a3a1a;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .trophy-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .trophy-icon {
+            font-size: 36px;
+            margin-bottom: 8px;
+        }
+
+        .trophy-name {
+            font-size: 14px;
+            color: #d4af37;
+            margin-bottom: 4px;
+        }
+
+        .trophy-count {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        /* Legends */
+        .legends-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 16px;
+        }
+
+        .legend-card {
+            background: linear-gradient(135deg, #151530, #1a1a3e);
+            border: 1px solid #2a2a4a;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s;
+        }
+
+        .legend-card:hover {
+            border-color: #d4af37;
+        }
+
+        .legend-emoji {
+            font-size: 32px;
+        }
+
+        .legend-info h4 {
+            color: #d4af37;
+            font-size: 16px;
+        }
+
+        .legend-info p {
+            color: #888;
+            font-size: 13px;
+        }
+
+        /* History Timeline */
+        .timeline {
+            position: relative;
+            padding-right: 30px;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #2a2a4a;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-right: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -26px;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            background: #d4af37;
+            border-radius: 50%;
+        }
+
+        .timeline-year {
+            font-size: 22px;
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .timeline-text {
+            color: #bbb;
+            font-size: 15px;
+        }
+
+        /* Stadium */
+        .stadium-info {
+            background: linear-gradient(135deg, #151530, #1a1a3e);
+            border: 1px solid #2a2a4a;
+            border-radius: 16px;
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .stadium-details h3 {
+            color: #d4af37;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        .stadium-facts {
+            list-style: none;
+        }
+
+        .stadium-facts li {
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+            color: #bbb;
+        }
+
+        .stadium-facts li strong {
+            color: #d4af37;
+        }
+
+        .stadium-visual {
+            text-align: center;
+            font-size: 80px;
+        }
+
+        /* Footer */
+        footer {
+            background: #0d0d1a;
+            border-top: 2px solid #1a1a3a;
+            text-align: center;
+            padding: 30px 20px;
+            color: #555;
+            font-size: 14px;
+        }
+
+        footer .hala {
+            font-size: 20px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a1a; }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #d4af37; }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content { flex-direction: column; gap: 15px; }
+            nav { justify-content: center; flex-wrap: wrap; }
+            .hero h2 { font-size: 28px; }
+            .stat .number { font-size: 32px; }
+            .stadium-info { grid-template-columns: 1fr; }
+            .logo-area h1 { font-size: 22px; }
+        }
+
+        /* Smooth scroll */
+        html { scroll-behavior: smooth; }
+
+        /* Animation */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate { animation: fadeUp 0.5s ease forwards; }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-content">
+        <div class="logo-area">
+            <div class="crest">⚽</div>
+            <h1>ריאל מדריד <span>| Hala Madrid</span></h1>
+        </div>
+        <nav>
+            <a href="#about" class="active">אודות</a>
+            <a href="#players">שחקנים</a>
+            <a href="#trophies">גביעים</a>
+            <a href="#legends">אגדות</a>
+            <a href="#history">היסטוריה</a>
+            <a href="#stadium">אצטדיון</a>
+        </nav>
+    </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+    <h2>¡Hala Madrid y Nada Más!</h2>
+    <p>הקבוצה המצליחה בהיסטוריה של הכדורגל האירופי — מועדון עם יותר מ-120 שנות גדולה</p>
+    <!-- Anthem Button -->
+    <button class="anthem-btn" onclick="toggleAnthem()">
+        🎵 השמע את ההמנון — ¡Hala Madrid!
+    </button>
+    <div class="anthem-container" id="anthemContainer">
+        <div class="anthem-video" id="anthemVideoWrap"></div>
+        <button class="anthem-close" onclick="toggleAnthem()">✕ סגור</button>
+    </div>
+
+    <div class="stats-row">
+        <div class="stat">
+            <span class="number">15</span>
+            <span class="label">ליגת האלופות 🏆</span>
+        </div>
+        <div class="stat">
+            <span class="number">36</span>
+            <span class="label">אליפויות לה ליגה</span>
+        </div>
+        <div class="stat">
+            <span class="number">20</span>
+            <span class="label">גביע המלך</span>
+        </div>
+        <div class="stat">
+            <span class="number">1902</span>
+            <span class="label">שנת הקמה</span>
+        </div>
+    </div>
+</div>
+
+<!-- About -->
+<section id="about">
+    <h2 class="section-title">📋 אודות המועדון</h2>
+    <div class="info-grid">
+        <div class="info-card">
+            <h3>מידע כללי</h3>
+            <ul>
+                <li><strong>שם מלא:</strong> Real Madrid Club de Fútbol</li>
+                <li><strong>כינויים:</strong> Los Blancos, Los Merengues, המלכותית</li>
+                <li><strong>הוקם:</strong> 6 במרץ 1902</li>
+                <li><strong>עיר:</strong> מדריד, ספרד</li>
+                <li><strong>צבעים:</strong> לבן וזהב</li>
+                <li><strong>אצטדיון:</strong> סנטיאגו ברנבאו</li>
+                <li><strong>קיבולת:</strong> 85,000 מקומות</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>הנהלה נוכחית</h3>
+            <ul>
+                <li><strong>נשיא:</strong> פלורנטינו פרס</li>
+                <li><strong>מאמן:</strong> קרלו אנצ'לוטי</li>
+                <li><strong>ליגה:</strong> לה ליגה (ספרד)</li>
+                <li><strong>ערך המועדון:</strong> ~$6.6 מיליארד</li>
+                <li><strong>חסות חולצה:</strong> Emirates / Adidas</li>
+            </ul>
+        </div>
+        <div class="info-card">
+            <h3>הפילוסופיה</h3>
+            <p>ריאל מדריד ידועה בפילוסופיית ה"גלאקטיקוס" — רכישת השחקנים הטובים בעולם. המועדון בבעלות החברים (socios) ולא בבעלות פרטית. יותר מ-90,000 חברים רשומים. המועדון מקדם משחק התקפי, דומיננטי ויצירתי.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Players -->
+<section id="players">
+    <h2 class="section-title">👥 סגל נוכחי (2024/25)</h2>
+
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterPlayers('all')">כולם</button>
+        <button class="filter-tab" onclick="filterPlayers('gk')">שוערים</button>
+        <button class="filter-tab" onclick="filterPlayers('def')">הגנה</button>
+        <button class="filter-tab" onclick="filterPlayers('mid')">קישור</button>
+        <button class="filter-tab" onclick="filterPlayers('fwd')">התקפה</button>
+    </div>
+
+    <div class="players-grid" id="playersGrid">
+        <!-- Goalkeepers -->
+        <div class="player-card" data-pos="gk">
+            <div class="player-number">1</div>
+            <div class="player-name">טיבו קורטואה</div>
+            <div class="player-position">שוער</div>
+            <div class="player-country">🇧🇪 בלגיה</div>
+        </div>
+        <div class="player-card" data-pos="gk">
+            <div class="player-number">26</div>
+            <div class="player-name">אנדריי לונין</div>
+            <div class="player-position">שוער</div>
+            <div class="player-country">🇺🇦 אוקראינה</div>
+        </div>
+
+        <!-- Defenders -->
+        <div class="player-card" data-pos="def">
+            <div class="player-number">2</div>
+            <div class="player-name">דני קרבחאל</div>
+            <div class="player-position">מגן ימני</div>
+            <div class="player-country">🇪🇸 ספרד</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">4</div>
+            <div class="player-name">דויד אלאבא</div>
+            <div class="player-position">בלם / מגן שמאלי</div>
+            <div class="player-country">🇦🇹 אוסטריה</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">3</div>
+            <div class="player-name">אדר מיליטאו</div>
+            <div class="player-position">בלם</div>
+            <div class="player-country">🇧🇷 ברזיל</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">22</div>
+            <div class="player-name">אנטוניו רידיגר</div>
+            <div class="player-position">בלם</div>
+            <div class="player-country">🇩🇪 גרמניה</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">23</div>
+            <div class="player-name">פרלנד מנדי</div>
+            <div class="player-position">מגן שמאלי</div>
+            <div class="player-country">🇫🇷 צרפת</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">35</div>
+            <div class="player-name">רואול אסנסיו</div>
+            <div class="player-position">מגן ימני</div>
+            <div class="player-country">🇪🇸 ספרד</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">17</div>
+            <div class="player-name">לוקאס ואסקז</div>
+            <div class="player-position">מגן ימני</div>
+            <div class="player-country">🇪🇸 ספרד</div>
+        </div>
+        <div class="player-card" data-pos="def">
+            <div class="player-number">20</div>
+            <div class="player-name">פראן גארסיה</div>
+            <div class="player-position">מגן שמאלי</div>
+            <div class="player-country">🇪🇸 ספרד</div>
+        </div>
+
+        <!-- Midfielders -->
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">8</div>
+            <div class="player-name">טוני קרוס</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇩🇪 גרמניה</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">10</div>
+            <div class="player-name">לוקה מודריץ׳</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇭🇷 קרואטיה</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">12</div>
+            <div class="player-name">אדוארדו קמאבינגה</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇫🇷 צרפת</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">15</div>
+            <div class="player-name">פדריקו ואלוורדה</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇺🇾 אורוגוואי</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">6</div>
+            <div class="player-name">צ׳ואמני</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇫🇷 צרפת</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">19</div>
+            <div class="player-name">דאני סבאיוס</div>
+            <div class="player-position">קשר מרכזי</div>
+            <div class="player-country">🇪🇸 ספרד</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">18</div>
+            <div class="player-name">ג׳וד בלינגהאם</div>
+            <div class="player-position">קשר התקפי</div>
+            <div class="player-country">🇬🇧 אנגליה</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">14</div>
+            <div class="player-name">ארדה גולר</div>
+            <div class="player-position">קשר התקפי / כנף</div>
+            <div class="player-country">🇹🇷 טורקיה</div>
+        </div>
+        <div class="player-card" data-pos="mid">
+            <div class="player-number">21</div>
+            <div class="player-name">בראהים דיאז</div>
+            <div class="player-position">קשר התקפי</div>
+            <div class="player-country">🇲🇦 מרוקו</div>
+        </div>
+
+        <!-- Forwards -->
+        <div class="player-card" data-pos="fwd">
+            <div class="player-number">9</div>
+            <div class="player-name">קיליאן אמבפה</div>
+            <div class="player-position">חלוץ / כנף שמאלית</div>
+            <div class="player-country">🇫🇷 צרפת</div>
+        </div>
+        <div class="player-card" data-pos="fwd">
+            <div class="player-number">7</div>
+            <div class="player-name">ויניסיוס ג׳וניור</div>
+            <div class="player-position">כנף שמאלית</div>
+            <div class="player-country">🇧🇷 ברזיל</div>
+        </div>
+        <div class="player-card" data-pos="fwd">
+            <div class="player-number">11</div>
+            <div class="player-name">רודריגו</div>
+            <div class="player-position">חלוץ / כנף</div>
+            <div class="player-country">🇧🇷 ברזיל</div>
+        </div>
+        <div class="player-card" data-pos="fwd">
+            <div class="player-number">16</div>
+            <div class="player-name">אנדריי דיאז</div>
+            <div class="player-position">חלוץ</div>
+            <div class="player-country">🇧🇷 ברזיל</div>
+        </div>
+    </div>
+</section>
+
+<!-- Trophies -->
+<section id="trophies">
+    <h2 class="section-title">🏆 ארון הגביעים</h2>
+    <div class="trophies-grid">
+        <div class="trophy-card">
+            <div class="trophy-icon">🏆</div>
+            <div class="trophy-name">ליגת האלופות / גביע אירופה</div>
+            <div class="trophy-count">15</div>
+        </div>
+        <div class="trophy-card">
+            <div class="trophy-icon">🥇</div>
+            <div class="trophy-name">לה ליגה</div>
+            <div class="trophy-count">36</div>
+        </div>
+        <div class="trophy-card">
+            <div class="trophy-icon">🏅</div>
+            <div class="trophy-name">גביע המלך</div>
+            <div class="trophy-count">20</div>
+        </div>
+        <div class="trophy-card">
+            <div class="trophy-icon">🌍</div>
+            <div class="trophy-name">גביע העולם למועדונים</div>
+            <div class="trophy-count">8</div>
+        </div>
+        <div class="trophy-card">
+            <div class="trophy-icon">⭐</div>
+            <div class="trophy-name">סופר קאפ אירופי</div>
+            <div class="trophy-count">5</div>
+        </div>
+        <div class="trophy-card">
+            <div class="trophy-icon">🇪🇸</div>
+            <div class="trophy-name">סופר קופה ספרדית</div>
+            <div class="trophy-count">13</div>
+        </div>
+    </div>
+</section>
+
+<!-- Legends -->
+<section id="legends">
+    <h2 class="section-title">⭐ אגדות המועדון</h2>
+    <div class="legends-list">
+        <div class="legend-card">
+            <div class="legend-emoji">👑</div>
+            <div class="legend-info">
+                <h4>אלפרדו די סטפנו</h4>
+                <p>308 שערים | 396 משחקים | 1953-1964</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🇪🇸</div>
+            <div class="legend-info">
+                <h4>ראול גונזאלס</h4>
+                <p>323 שערים | 741 משחקים | 1994-2010</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">⚡</div>
+            <div class="legend-info">
+                <h4>קריסטיאנו רונאלדו</h4>
+                <p>450 שערים | 438 משחקים | 2009-2018</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🧤</div>
+            <div class="legend-info">
+                <h4>איקר קסיאס</h4>
+                <p>שוער אגדי | 725 משחקים | 1999-2015</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🎯</div>
+            <div class="legend-info">
+                <h4>זינדין זידאן</h4>
+                <p>שחקן + מאמן | 3 ליגות אלופות כמאמן</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🛡️</div>
+            <div class="legend-info">
+                <h4>סרחיו ראמוס</h4>
+                <p>101 שערים | 671 משחקים | 2005-2021</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🎩</div>
+            <div class="legend-info">
+                <h4>פרנסיסקו חנטו</h4>
+                <p>6 גביעי אירופה! | 1953-1966</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🇧🇷</div>
+            <div class="legend-info">
+                <h4>רוברטו קרלוס</h4>
+                <p>מגן שמאלי אגדי | 527 משחקים | 1996-2007</p>
+            </div>
+        </div>
+        <div class="legend-card">
+            <div class="legend-emoji">🌟</div>
+            <div class="legend-info">
+                <h4>קארים בנזמה</h4>
+                <p>354 שערים | 648 משחקים | 2009-2023</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- History -->
+<section id="history">
+    <h2 class="section-title">📜 ציוני דרך בהיסטוריה</h2>
+    <div class="timeline">
+        <div class="timeline-item">
+            <div class="timeline-year">1902</div>
+            <div class="timeline-text">הקמת המועדון על ידי חואן פדרוס. השם המקורי: Madrid Football Club</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">1920</div>
+            <div class="timeline-text">המלך אלפונסו ה-13 מעניק את התואר "Real" (מלכותי) למועדון</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">1947</div>
+            <div class="timeline-text">סנטיאגו ברנבאו נבחר לנשיא — תחילת עידן הזהב</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">1956-1960</div>
+            <div class="timeline-text">5 גביעי אירופה רצופים! הישג שלא חזר על עצמו. עידן די סטפנו</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">1966</div>
+            <div class="timeline-text">גביע אירופה ה-6 — שיא שהחזיק עשרות שנים</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">1998</div>
+            <div class="timeline-text">גביע אירופה ה-7 אחרי 32 שנות המתנה. שער של מיאטוביץ׳</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2000-2003</div>
+            <div class="timeline-text">עידן הגלאקטיקוס — פיגו, זידאן, רונאלדו, בקהאם. 2 ליגות אלופות</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2009</div>
+            <div class="timeline-text">קריסטיאנו רונאלדו מגיע ב-94 מיליון יורו — שיא עולמי</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2014</div>
+            <div class="timeline-text">La Décima — ליגת האלופות ה-10! שער של ראמוס בדקה ה-93</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2016-2018</div>
+            <div class="timeline-text">3 ליגות אלופות רצופות תחת זידאן! הישג היסטורי</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2022</div>
+            <div class="timeline-text">ליגת אלופות ה-14 — קאמבקים מטורפים נגד PSG, צ׳לסי ומנצ׳סטר סיטי</div>
+        </div>
+        <div class="timeline-item">
+            <div class="timeline-year">2024</div>
+            <div class="timeline-text">ליגת אלופות ה-15! אמבפה מצטרף. שיפוץ הברנבאו החדש מושלם</div>
+        </div>
+    </div>
+</section>
+
+<!-- Stadium -->
+<section id="stadium">
+    <h2 class="section-title">🏟️ סנטיאגו ברנבאו</h2>
+    <div class="stadium-info">
+        <div class="stadium-details">
+            <h3>הבית של ריאל מדריד</h3>
+            <ul class="stadium-facts">
+                <li><strong>שם:</strong> Estadio Santiago Bernabéu</li>
+                <li><strong>נפתח:</strong> 14 בדצמבר 1947</li>
+                <li><strong>קיבולת:</strong> ~85,000 מושבים</li>
+                <li><strong>שיפוץ אחרון:</strong> 2019-2024 (€1.85 מיליארד)</li>
+                <li><strong>גג:</strong> גג נסגר חדשני</li>
+                <li><strong>מסך:</strong> מסך 360° היקפי ענק</li>
+                <li><strong>דשא:</strong> מערכת דשא נשלפת</li>
+                <li><strong>כתובת:</strong> Av. de Concha Espina 1, Madrid</li>
+            </ul>
+        </div>
+        <div class="stadium-visual">
+            🏟️<br>
+            <span style="font-size: 16px; color: #888;">הברנבאו החדש — אחד האצטדיונים המתקדמים בעולם</span>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="hala">¡Hala Madrid y Nada Más!</div>
+    <p>אתר מעריצים — כל הזכויות שייכות ל-Real Madrid C.F.</p>
+    <p style="margin-top: 5px;">נבנה באהבה על ידי אוהדי ריאל מדריד 🤍</p>
+</footer>
+
+<script>
+    // Anthem toggle
+    function toggleAnthem() {
+        const container = document.getElementById('anthemContainer');
+        const wrap = document.getElementById('anthemVideoWrap');
+        const isShowing = container.classList.contains('show');
+
+        if (isShowing) {
+            wrap.innerHTML = '';
+            container.classList.remove('show');
+        } else {
+            wrap.innerHTML = '<iframe src="https://www.youtube.com/embed/Yc-7IQqcqeM?autoplay=1&rel=0" title="Hala Madrid y Nada Más" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+            container.classList.add('show');
+            setTimeout(function() {
+                container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }, 100);
+        }
+    }
+
+    // Player filter
+    function filterPlayers(pos) {
+        const cards = document.querySelectorAll('.player-card');
+        const tabs = document.querySelectorAll('.filter-tab');
+
+        tabs.forEach(t => t.classList.remove('active'));
+        event.target.classList.add('active');
+
+        cards.forEach(card => {
+            if (pos === 'all' || card.dataset.pos === pos) {
+                card.style.display = '';
+                card.style.animation = 'fadeUp 0.4s ease forwards';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Smooth scroll for nav
+    document.querySelectorAll('nav a').forEach(link => {
+        link.addEventListener('click', function(e) {
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+            this.classList.add('active');
+        });
+    });
+
+    // Intersection Observer for animations
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.animation = 'fadeUp 0.5s ease forwards';
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.info-card, .player-card, .trophy-card, .legend-card, .timeline-item').forEach(el => {
+        el.style.opacity = '0';
+        observer.observe(el);
+    });
+</script>
+
+</body>
+</html>
